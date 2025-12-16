@@ -1,0 +1,74 @@
+@startuml progettoC
+title Elaborazione video con rilevamento volti YuNet
+
+start
+
+' --- Scansione cartella input ---
+:Inizio programma;
+:Leggi file da cartella INPUT;
+
+repeat
+  :Seleziona file video successivo;
+
+  if (File presente?) then (Sì)
+      :Ottieni percorso input/output;
+
+      ' --- Apertura video ---
+      :Apre VideoCapture(input);
+      if (Video valido?) then (Sì)
+
+          ' --- Configurazione ---
+          :Leggi width/height/fps/frameCount;
+          :Carica modello YuNet (yunet.onnx);
+          if (Caricamento modello ok?) then (Sì)
+              :Crea VideoWriter per output;
+
+              ' --- Elaborazione frame ---
+              repeat
+                  :Leggi frame;
+
+                  if (Frame valido?) then (Sì)
+                      :net.setInputSize();
+                      :faces = net.detect(frame);
+
+                      ' --- Per ogni volto ---
+                      if (Volti trovati?) then (Sì)
+                          repeat
+                              :Calcola bounding box;
+                              :Espandi box (capelli/lati/collo);
+                              :Clampa box ai bordi immagini;
+                              if (BBox valida?) then (Sì)
+                                  :Applica GaussianBlur(roi);
+                              endif
+                          repeat while (Altri volti?)
+                      endif
+
+                      :Scrivi frame nel VideoWriter;
+                      :Aggiorna barra di progresso;
+
+                  else (No)
+                      stop
+                  endif
+              repeat while (Frame rimanenti?)
+
+              :Chiudi VideoWriter;
+
+          else (No)
+              :Errore caricamento YuNet;
+          endif
+
+          :Chiudi VideoCapture;
+
+      else (No)
+          :Errore apertura video;
+      endif
+
+  else (No)
+      break
+  endif
+
+repeat while (Altri file?)
+
+stop
+
+@enduml 

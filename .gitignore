@@ -1,0 +1,18 @@
+# Eseguibili
+progettoBlurFaceC
+anonimizzatore
+*.exe
+
+# Build
+build/
+*.o
+
+# Modelli
+*.onnx
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
