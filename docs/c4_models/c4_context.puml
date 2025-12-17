@@ -1,0 +1,8 @@
+@startuml c4_context
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Utente", "Colui che fornisce i video e riceve l'output anonimizzato")
+System(video_anonymizer, "Video Anonymizer", "Applicazione che rileva e sfoca i volti nei video") 
+
+Rel(user, video_anonymizer, "Fornisce video nella cartella input\nRiceve video anonimizzati in output")
+@enduml

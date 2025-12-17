@@ -1,0 +1,19 @@
+@startuml c4_component
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container(video_processor, "Video Processor", "C++/OpenCV", "Elabora frame video e applica blur") {
+    Component(file_scanner, "File System Scanner", "C++/std::filesystem", "Scansiona la cartella input")
+    Component(video_io, "Video I/O", "OpenCV", "Legge i video e scrive l'output")
+    Component(face_detection, "Face Detection", "OpenCV/YuNet", "Rileva volti nel frame")
+    Component(box_expansion, "Bounding Box Expansion", "C++", "Espande box dei volti per capelli e collo")
+    Component(face_blur, "Face Blur", "OpenCV", "Applica Gaussian Blur sui volti")
+    Component(progress_tracker, "Progress Tracker", "C++", "Mostra avanzamento elaborazione")
+}
+
+Rel(file_scanner, video_io, "Invia percorsi dei file video")
+Rel(video_io, face_detection, "Invia frame")
+Rel(face_detection, box_expansion, "Ritorna box rilevati")
+Rel(box_expansion, face_blur, "Ritorna box espansi")
+Rel(face_blur, video_io, "Scrive frame modificato")
+Rel(video_io, progress_tracker, "Aggiorna avanzamento")
+@enduml

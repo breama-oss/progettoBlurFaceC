@@ -1,0 +1,16 @@
+@startuml c4_container
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(user, "Utente", "Fornisce video e riceve output")
+
+System(video_anonymizer, "Video Anonymizer", "Applicazione che sfoca i volti") {
+    Container(video_processor, "Video Processor", "C++/OpenCV", "Elabora frame video e applica blur")
+    Container(video_storage, "File System", "Cartelle locali", "Contiene video input/output")
+    Container(face_model, "YuNet Face Detector", "ONNX model", "Rileva volti nei frame")
+}
+
+Rel(user, video_storage, "Salva video input e legge output")
+Rel(user, video_processor, "Avvia elaborazione video")
+Rel(video_processor, face_model, "Invia frame per rilevamento volti")
+Rel(video_processor, video_storage, "Legge e scrive i file video")
+@enduml
